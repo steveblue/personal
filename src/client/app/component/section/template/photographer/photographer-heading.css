@@ -64,10 +64,10 @@
       & .profile__description {
         & h1 {
           height: 200px;
-          font-size: 72px;
-          line-height: 120px;
+          font-size: 48px;
+          line-height: 0px;
           letter-spacing: 6px;
-          margin-left: 4px;
+          margin-left: -26px;
           margin-right: 4px;
           margin-top: 0px;
           transform: perspective(800px) rotateY(12deg) scale(0.75);
@@ -116,7 +116,7 @@
           line-height: 180px;
           letter-spacing: 6px;
           transform: perspective(800px) rotateY(12deg) scale(0.65);
-          margin-left: -64px;
+          margin-left: -130px;
           & .title {
             &.is--right {
               margin-top: 200px;
@@ -135,11 +135,12 @@
       & .profile__description {
         & h1 {
           height: 320px;
-          font-size: 240px;
-          line-height: 288px;
+          font-size: 220px;
+          line-height: 100px;
           letter-spacing: 6px;
           transform: perspective(800px) rotateY(12deg) scale(0.75);
           top: 15%;
+          margin-left: -70px;
           & .title {
             &.is--right {
               margin-top: 240px;

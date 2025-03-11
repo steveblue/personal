@@ -1,0 +1,170 @@
+:host {
+  display: block;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  background: rgba(24, 24, 24, 1);
+  color: white;
+  font-weight: 400;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  overflow: scroll;
+}
+
+a:link,
+a:visited {
+  display: block;
+  margin-top: 48px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+
+a:after {
+  content: '\25B6';
+  font-size: 0.75em;
+  margin-left: 8px;
+}
+
+header,
+.photo {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+}
+
+section.image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.photo-container {
+  position: relative;
+  z-index: 1;
+  min-width: calc(100% - 88px);
+}
+
+.photo-frame {
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+section.image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  outline: none;
+}
+
+section.image .icon {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  user-select: none;
+  z-index: 100;
+  outline: none;
+}
+
+section.image .icon.previous {
+  left: 12px;
+}
+
+section.image .icon.next {
+  right: 12px;
+}
+
+.exif {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2em;
+}
+
+.exif p {
+  margin: 0;
+  padding-bottom: 1em;
+  color: rgba(255, 255, 255, 0.8);
+  & span:not(.no-style) {
+    padding-right: 12px;
+  }
+  & .italic {
+    font-style: italic;
+    padding-right: 2px;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 1em;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+  user-select: none;
+  cursor: pointer;
+  &:focus-visible,
+  &:focus,
+  &:hover {
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
+    outline: none;
+  }
+}
+
+.copyright {
+  padding-top: 1em;
+}
+
+.meta {
+  padding-bottom: 72px;
+}
+
+@media (max-width: 768px) {
+  .photo {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .photo-title {
+    max-width: 85%;
+  }
+  section.image img {
+    height: 100vh;
+    width: 100%;
+  }
+}
+
+@media (min-width: 769px) {
+  .photo {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .photo .image {
+    width: 70%;
+  }
+
+  .photo .meta {
+    width: 30%;
+    padding: 64px;
+  }
+}

@@ -173,7 +173,6 @@ class BlogComponent extends CustomElement {
           img.style.background = img.getAttribute('data-bg');
           img.style.backgroundRepeat = 'no-repeat';
           img.style.backgroundSize = 'contain';
-          console.log(img.style);
         });
         window.observer$.observe(img);
       });

@@ -13,6 +13,7 @@ import { config } from './config';
 
 import { ssrMiddleware } from './middleware/ssr.js';
 import { apiRouter } from './api/router.js';
+import bodyParser from 'body-parser';
 
 const env: string = process.env.NODE_ENV || 'development';
 const port: string = process.env.PORT || config.port || '4443';
@@ -46,7 +47,7 @@ async function createServer(root = process.cwd()) {
       },
     },
   };
-
+  app.use(bodyParser.json({ limit: '100mb' }));
   app.use(helmet(helmetConfig));
   app.use(cors(corsOptions));
   app.use('/api', apiRouter);

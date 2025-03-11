@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api/
-Disallow: /asset/
+Disallow: /media/
 Sitemap: https://stephenbelovarich.com/sitemap.xml

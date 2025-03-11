@@ -20,3 +20,6 @@ DB
 ehthumbs.db
 Icon?
 Thumbs.db
+
+photo-init.ts
+src/client/public/media/photo/portfolio/

@@ -1,4 +1,4 @@
-import { CustomElement, Component, Listen, Emitter } from '@readymade/core';
+import { Component, Listen, Emitter, CustomElement } from '@readymade/core';
 
 import style from './section.css?raw';
 import template from './section.html?raw';

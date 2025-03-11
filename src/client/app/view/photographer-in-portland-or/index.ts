@@ -1,4 +1,4 @@
-const SELECTOR = 'photo-view';
+const SELECTOR = 'gallery-view';
 export { SELECTOR };
 export { routing } from '../../routing';
-export { PhotoComponent, render } from './photo';
+export { PhotoGalleryComponent, render } from './gallery';

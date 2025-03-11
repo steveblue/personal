@@ -23,7 +23,7 @@ const routing = [
           postalCode: '97202',
         },
         image:
-          'https://stephenbelovarich.com/asset/img/crop-avatar-square-1024.jpg',
+          'https://stephenbelovarich.com/media/img/crop-avatar-square-1024.jpg',
         jobTitle: ['Full Stack Web Engineer', 'Digital Artist', 'Photographer'],
         name: 'Stephen Belovarich',
         alumniOf: ['Rensselaer Polytechnic Institute', 'Syracuse University'],
@@ -58,7 +58,7 @@ const routing = [
           postalCode: '97202',
         },
         image:
-          'https://stephenbelovarich.com/asset/img/crop-avatar-square-1024.jpg',
+          'https://stephenbelovarich.com/media/img/crop-avatar-square-1024.jpg',
         jobTitle: ['Full Stack Web Engineer', 'Digital Artist', 'Photographer'],
         name: 'Stephen Belovarich',
         alumniOf: ['Rensselaer Polytechnic Institute', 'Syracuse University'],
@@ -88,7 +88,7 @@ const routing = [
         postalCode: '97202',
       },
       image:
-        'https://stephenbelovarich.com/asset/img/crop-avatar-square-1024.jpg',
+        'https://stephenbelovarich.com/media/img/crop-avatar-square-1024.jpg',
       jobTitle: ['Full Stack Web Engineer', 'Digital Artist', 'Photographer'],
       name: 'Stephen Belovarich',
       alumniOf: ['Rensselaer Polytechnic Institute', 'Syracuse University'],
@@ -117,7 +117,7 @@ const routing = [
         postalCode: '97202',
       },
       image:
-        'https://stephenbelovarich.com/asset/img/crop-avatar-square-1024.jpg',
+        'https://stephenbelovarich.com/media/img/crop-avatar-square-1024.jpg',
       jobTitle: ['Full Stack Web Engineer', 'Digital Artist', 'Photographer'],
       name: 'Stephen Belovarich',
       alumniOf: ['Rensselaer Polytechnic Institute', 'Syracuse University'],
@@ -133,11 +133,11 @@ const routing = [
   { path: '/404', component: 'not-found-view', title: 'Page Not Found' },
   {
     path: '/photographer-in-portland-or',
-    component: 'photo-view',
+    component: 'gallery-view',
     title:
-      'Stephen Belovarich, Photographer in Portland, OR, Photojournalism, Fine Art',
+      'Stephen Belovarich, Photographer in Portland, OR - Pacific Northwest Photography',
     description:
-      "Stephen Belovarich is a creative engineer, blending art and design with software engineering. When Steve's not coding UI for web applications, he can be found attending web development meetups in PDX, writing a book about web development, riding his bike or traveling around the Pacific Northwest photographing what interests him.",
+      'Stephen Belovarich is Portland, OR based photographer that walks the streets daily, capturing life in the Rose City. Sometimes he wanders into the forest, along the river, into topical news events, or merely captures cultural ephemera from the Pacific Northwest.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'Person',
@@ -148,10 +148,30 @@ const routing = [
         postalCode: '97202',
       },
       image:
-        'https://stephenbelovarich.com/asset/img/crop-avatar-square-1024.jpg',
+        'https://stephenbelovarich.com/media/img/crop-avatar-square-1024.jpg',
       jobTitle: ['Full Stack Web Engineer', 'Digital Artist', 'Photographer'],
       name: 'Stephen Belovarich',
       alumniOf: ['Rensselaer Polytechnic Institute', 'Syracuse University'],
+    },
+  },
+  {
+    path: '/photography',
+    component: 'details-view',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'ImageObject',
+      author: {
+        '@type': 'Person',
+        name: 'Stephen Belovarich',
+      },
+      creator: {
+        '@type': 'Person',
+        name: 'Stephen Belovarich',
+      },
+      copyrightHolder: {
+        '@type': 'Person',
+        name: 'Stephen Belovarich',
+      },
     },
   },
 ];

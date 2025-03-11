@@ -10,6 +10,8 @@ import { ViteDevServer } from 'vite';
 
 import { config } from '../config';
 
+import { PhotoController } from '../api/photo';
+
 import * as cheerio from 'cheerio';
 
 interface JSONLDSchema {
@@ -26,7 +28,7 @@ interface View {
     schema?: JSONLDSchema;
     title?: string;
   }>;
-  render: () => string;
+  render: (args?: any) => string;
 }
 
 const SSR_OUTLET_MARKER = '<!--ssr-outlet-->';
@@ -34,6 +36,19 @@ const GLOBAL_STYLE_MARKER = '<!--style-outlet-->';
 const TITLE_MARKER = '<!--title-outlet-->';
 const DESCRIPTION_MARKER = '<!--description-outlet-->';
 const SCHEMA_MARKER = '<!--schema-outlet-->';
+
+const photoController = new PhotoController();
+
+const escapeHtml = (unsafe: string) => {
+  return unsafe
+    ?.replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&#039;') //&quot;
+    .replace(/'/g, '&#039;')
+    .replace(/\?/g, '&#063;')
+    .replace(/\//g, '&#047;');
+};
 
 async function* concatStreams(...readables) {
   for (const readable of readables) {
@@ -149,7 +164,35 @@ const ssrMiddleware = (options?: { vite?: ViteDevServer }) => {
           (route) => route.component === view.SELECTOR,
         );
         if (routeConfig) {
-          const { title, description, schema } = routeConfig;
+          let { title, description, schema } = routeConfig;
+          let photoId, photoResult;
+          if (req.baseUrl === '/photography') {
+            photoId = req.query.photoId;
+          }
+          if (photoId) {
+            photoResult = await photoController.getStaticPhoto(photoId);
+          }
+          if (photoResult) {
+            title = photoResult.photo.title
+              ? `${photoResult.photo.title} : Photograph by Pacific Northwest based Photographer Stephen Belovarich`
+              : `Untitled : Photograph by Pacific Northwest based Photographer Stephen Belovarich`;
+            description = photoResult.photo.description
+              ? escapeHtml(photoResult.photo.description)
+              : '';
+            const currentYear = new Date().getFullYear();
+            schema = {
+              ...schema,
+              name: title,
+              description,
+              keywords: photoResult.photo.tags,
+              contentUrl: `https://stephenbelovarich.com${photoResult.photo.images.jpeg.path}`,
+              datePublished:
+                photoResult.photo.exif?.takenAt || photoResult.photo.createdAt,
+              copyrightYear: currentYear.toString(),
+              exifData: photoResult.photo.exif,
+            };
+          }
+          // TODO get title, description from photo manifest for single photos.
           if (title) {
             template = template.replace(TITLE_MARKER, title);
           }
@@ -185,8 +228,23 @@ const ssrMiddleware = (options?: { vite?: ViteDevServer }) => {
       const postSSR = Readable.from(
         template.substring(ssrIndex + SSR_OUTLET_MARKER.length + 1),
       );
-      const viewTemplate =
-        env === 'development' ? view.render() : view.render();
+      let viewTemplate;
+      if (req.baseUrl === '/photography') {
+        let photoId, photoResult;
+        if (req.baseUrl === '/photography') {
+          photoId = req.query.photoId;
+        }
+        if (photoId) {
+          photoResult = await photoController.getStaticPhoto(photoId);
+        }
+        if (photoResult) {
+          viewTemplate = view.render(photoResult);
+        } else {
+          viewTemplate = view.render();
+        }
+      } else {
+        viewTemplate = view.render();
+      }
       const ssrResult = await renderView(viewTemplate);
       const viewResult = await renderStream(ssrResult);
 
