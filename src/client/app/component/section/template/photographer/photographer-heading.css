@@ -163,7 +163,7 @@
           line-height: 288px;
           letter-spacing: 6px;
           transform: perspective(800px) rotateY(12deg) scale(0.75);
-          top: 25%;
+          top: 5%;
           & .title {
             &.is--right {
               margin-top: 240px;

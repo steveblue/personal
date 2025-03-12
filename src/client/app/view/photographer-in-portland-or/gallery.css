@@ -5,6 +5,21 @@
   overflow-x: hidden;
   padding-bottom: 20px;
 
+  h2 {
+    font-family: var(--f-headline);
+    font-weight: 400;
+    font-size: 3.5em;
+  }
+  h3 {
+    font-family: var(--f-headline);
+    font-weight: 400;
+    font-size: 1.75em;
+  }
+
+  .greeting {
+    margin-left: 24px;
+  }
+
   & .blog__header {
     position: relative;
     & .header__background {
@@ -43,12 +58,12 @@
         }
       }
     }
+
     & .header__text {
       display: flex;
       justify-content: space-between;
       align-items: first baseline;
       color: white;
-      gap: 40px;
       padding-left: 20px;
       padding-right: 20px;
       & img {
@@ -56,8 +71,18 @@
         height: auto;
         object-fit: cover;
       }
+      & a:link,
+      & a:visited {
+        color: rgba(0, 0, 0, 1);
+        background: rgba(255, 255, 255, 1);
+        padding: 4px;
+        text-decoration: none;
+      }
+
       & p {
-        font-size: 1em;
+        font-size: 1.5em;
+      }
+      & p:last-child {
         margin-bottom: 64px;
       }
       &.single {
@@ -65,7 +90,6 @@
         flex-direction: column;
         align-items: center;
         & p {
-          padding-top: 64px;
           max-width: 33.333%;
           margin-bottom: 12px;
           &:last-child {
@@ -75,6 +99,7 @@
         & ol {
           margin-block-start: 0em;
           margin-block-end: 0em;
+          font-size: 1.25em;
         }
       }
       &.double {
@@ -85,6 +110,9 @@
           max-width: 300px;
           z-index: 1000;
         }
+      }
+      &.triple {
+        gap: 10px;
       }
     }
   }
@@ -133,6 +161,15 @@ p {
       display: flex;
       flex-direction: column;
     }
+    h2 {
+      font-size: 2em;
+    }
+    h3 {
+      font-size: 1.25em;
+    }
+    .greeting {
+      margin-left: 0px;
+    }
   }
 }
 
@@ -148,7 +185,6 @@ p {
           justify-content: flex-start;
           align-items: flex-start;
           & p {
-            padding-top: 36px;
             max-width: 100%;
           }
         }
@@ -180,7 +216,6 @@ p {
       & .header__text {
         &.single {
           & p {
-            padding-top: 36px;
             max-width: 50%;
           }
         }

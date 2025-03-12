@@ -21,6 +21,13 @@ class PhotoGalleryComponent extends CustomElement {
   connectedCallback() {
     this.getModel();
     window.addEventListener('keydown', this.keyListener.bind(this));
+
+    const contactButton = this.shadowRoot.querySelector(
+      '.contact-button',
+    ) as HTMLElement;
+    contactButton.addEventListener('click', () => {
+      this.openContactModal();
+    });
   }
   @State()
   getState() {
@@ -157,6 +164,13 @@ class PhotoGalleryComponent extends CustomElement {
         })
         .catch((error) => rej(error));
     });
+  }
+
+  openContactModal() {
+    const modalElement = document.createElement('rd-modal');
+    const contactElement = document.createElement('rd-contact');
+    (modalElement as ModalComponent).appendChild(contactElement);
+    document.body.appendChild(modalElement);
   }
 
   openModal(photo) {

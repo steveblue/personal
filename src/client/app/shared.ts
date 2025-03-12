@@ -10,3 +10,4 @@ export {
 } from './component/section';
 export { ModalComponent } from './component/modal';
 export { PhotoComponent } from './component/photo';
+export { ContactComponent } from './component/contact';

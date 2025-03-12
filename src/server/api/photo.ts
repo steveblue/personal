@@ -105,7 +105,7 @@ class PhotoController implements Partial<IRoute> {
     return result;
   }
   sendPhotographyRequest(req, res) {
-    const { name, email, phone, message } = req.body;
+    const { name, email, interests, telephone, message } = req.body;
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
@@ -119,13 +119,25 @@ class PhotoController implements Partial<IRoute> {
       to: config.mail.forwardTo,
       subject: 'Photography Request',
       text: `
-      <p>You have received a new photography request from:</p>
-      <ul>
-       <li>Name: ${name}</li>
-       <li>Email: ${email}</li>
-       <li>Phone: ${phone}</li>
-       <li>Message: ${message}</li>
-      </ul>`,
+      You have received a new photography request:
+
+      Name: ${name}
+      Email: ${email}
+      ${telephone ? `Telephone: ${telephone}` : ''}
+      ${
+        interests && interests.length
+          ? `Interests: ${interests
+              .filter((interest) => interest.checked)
+              .map((interest) => interest.name)
+              .join(', ')}`
+          : ''
+      }
+      
+      Message: 
+
+      ${message}
+   
+`,
     };
 
     transporter.sendMail(mailOptions, (error, info) => {

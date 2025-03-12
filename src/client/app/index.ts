@@ -1,4 +1,5 @@
 // components
+import { RdInput, RdCheckBox, RdTextArea, RdButton } from '@readymade/ui';
 import {
   StageComponent,
   NavComponent,
@@ -8,6 +9,7 @@ import {
   MarketingComponent,
   ModalComponent,
   PhotoComponent,
+  ContactComponent,
 } from './shared';
 
 // views
@@ -23,6 +25,10 @@ import { PhotoDetailsComponent } from './view/photography';
 export { Router, routing } from './routing';
 
 export {
+  RdInput,
+  RdCheckBox,
+  RdTextArea,
+  RdButton,
   StageComponent,
   NavComponent,
   SectionComponent,
@@ -34,6 +40,7 @@ export {
   ResumeComponent,
   CVComponent,
   FileNotFoundComponent,
+  ContactComponent,
   PhotoComponent,
   PhotoGalleryComponent,
   PhotoDetailsComponent,

@@ -1,0 +1,71 @@
+<form aria-labelledby="contact-form-title">
+  <h1 id="contact-form-title">Contact Stephen</h1>
+
+  <p>
+    If you are interested in photography services, please fill out and submit
+    the form. Stephen will typically respond within two business days.
+  </p>
+
+  <div class="field">
+    <label for="full-name">Full Name *</label>
+    <rd-input id="full-name" name="name" type="text" required></rd-input>
+    <div class="validation name-validation"></div>
+  </div>
+
+  <div class="field">
+    <label for="email">Email *</label>
+    <rd-input id="email" name="email" type="email" required></rd-input>
+    <div class="validation email-validation"></div>
+  </div>
+
+  <div class="field">
+    <label for="phone">Phone</label>
+    <rd-input id="phone" name="phone" type="tel"></rd-input>
+    <div class="validation phone-validation"></div>
+  </div>
+
+  <fieldset class="field">
+    <legend>Interests</legend>
+    <div>
+      <label for="interest-event">
+        <rd-checkbox id="interest-event" name="interest-event"></rd-checkbox>
+        <span class="label">Event</span>
+      </label>
+    </div>
+    <div>
+      <label for="interest-portrait">
+        <rd-checkbox
+          id="interest-portrait"
+          name="interest-portrait"
+        ></rd-checkbox>
+        <span class="label">Portrait</span>
+      </label>
+    </div>
+    <div>
+      <label for="interest-editorial">
+        <rd-checkbox
+          id="interest-editorial"
+          name="interest-editorial"
+        ></rd-checkbox>
+        <span class="label">Editorial</span>
+      </label>
+    </div>
+    <div>
+      <label for="interest-other">
+        <rd-checkbox id="interest-other" name="interest-other"></rd-checkbox>
+        <span class="label">Other</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="message">Message *</label>
+    <rd-textarea id="message" name="message" required width="300"></rd-textarea>
+    <div class="validation message-validation"></div>
+  </div>
+
+  <div class="field submit">
+    <label for="submit"> Submit </label>
+    <rd-button>Submit</rd-button>
+  </div>
+</form>

@@ -1,0 +1,65 @@
+:host {
+  display: flex;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  background: rgba(24, 24, 24, 1);
+  color: white;
+  font-weight: 400;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  justify-content: center;
+  overflow: scroll;
+}
+
+form {
+  max-width: 300px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.field,
+fieldset {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  & > label {
+    padding-bottom: 4px;
+  }
+}
+
+fieldset {
+  margin-bottom: 14px;
+}
+
+.label {
+  display: inline-block;
+  transform: translateX(4px) translateY(-8px);
+}
+
+rd-input,
+rd-textarea {
+  width: 260px;
+}
+
+rd-textarea textarea {
+  width: 100%;
+}
+.submit {
+  justify-self: flex-end;
+}
+
+.validation {
+  margin-top: 4px;
+  height: 19px;
+}
+.validation.error {
+  color: var(--ready-color-error);
+}
+
+rd-button {
+  margin-bottom: 64px;
+}
