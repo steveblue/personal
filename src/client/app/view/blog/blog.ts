@@ -1,5 +1,5 @@
 import { CustomElement, Component, State } from '@readymade/core';
-import { requestPath } from './../../../../server/config';
+import { requestPath } from './../../../config';
 
 import style from './blog.css?raw';
 import template from './blog.html?raw';

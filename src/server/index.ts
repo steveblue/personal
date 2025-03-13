@@ -43,6 +43,8 @@ async function createServer(root = process.cwd()) {
           "'self'",
           () => `'sha256-5+YTmTcBwCYdJ8Jetbr6kyjGp0Ry/H7ptpoun6CrSwQ='`,
         ],
+        'img-src': ["'self'", 'https://media2.dev.to'],
+        'connect-src': ["'self'", 'https://ipinfo.io'],
         ...hmrOptions,
       },
     },

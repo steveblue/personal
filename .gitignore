@@ -11,7 +11,8 @@ src/client/asset
 .cache
 .parcel-cache
 .yarn
-
+deploy.js
+analytic.json
 
 *.log
 DB

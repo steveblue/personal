@@ -2,7 +2,7 @@ import { IRoute } from 'express';
 import { join } from 'path';
 import { config } from '../config.js';
 
-const dbPath = join(process.cwd(), 'dist', 'db.json');
+const dbPath = join(process.cwd(), 'dist', 'analytic.json');
 
 // import { Low } from 'lowdb';
 // import { JSONFileSync } from 'lowdb/node';
@@ -29,10 +29,12 @@ class TrackerController implements IRoute {
     res.status(200).send(data);
   }
   save(req, res) {
-    const db = readFileSync(dbPath, 'utf-8');
-    const stats = JSON.parse(db).stats;
-    stats.push(req.body);
-    writeFileSync(JSON.stringify(stats), dbPath);
+    if (process.env.NODE_ENV === 'production') {
+      const db = readFileSync(dbPath, 'utf-8');
+      const stats = JSON.parse(db).stats;
+      stats.push(req.body);
+      writeFileSync(dbPath, JSON.stringify({ stats }));
+    }
     res.status(200).send();
   }
 }

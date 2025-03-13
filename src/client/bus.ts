@@ -1,4 +1,4 @@
-import { config, requestPath } from '../server/config';
+import { requestPath } from './config';
 
 function uuidv4() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -17,7 +17,7 @@ function inputCheck(os) {
 }
 
 function browserCheck() {
-  let uagent = navigator.userAgent.toLowerCase();
+  const uagent = navigator.userAgent.toLowerCase();
   let temp = [];
   let browser = '';
   let version = '';
@@ -124,9 +124,15 @@ function osCheck() {
 }
 
 (async () => {
+  const token = await fetch(requestPath('api/track/token'))
+    .then((data) => data.json())
+    .then((json) => {
+      return json.token;
+    });
+
   const ipInfo = await fetch(`https://ipinfo.io`, {
     headers: {
-      Authorization: `Bearer ${config.token.ipinfo}`,
+      Authorization: `Bearer ${token}`,
       Accept: `application/json`,
     },
   });

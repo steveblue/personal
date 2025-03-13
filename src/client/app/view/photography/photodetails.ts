@@ -4,7 +4,7 @@ import style from './photodetails.css?raw';
 import template from './photodetails.html?raw';
 
 import { Photo } from '../../types/photo';
-import { requestPath } from '../../../../server/config';
+import { requestPath } from '../../../config';
 import {
   PhotoComponent,
   render as photoRender,

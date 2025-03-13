@@ -2,7 +2,7 @@ import { Component, CustomElement } from '@readymade/core';
 
 import style from './contact.css?raw';
 import template from './contact.html?raw';
-import { requestPath } from '../../../../server/config';
+import { requestPath } from '../../../config';
 import { RdTextArea } from '@readymade/ui';
 
 @Component({
@@ -15,7 +15,6 @@ class ContactComponent extends CustomElement {
     super();
   }
   connectedCallback() {
-    const form = this.shadowRoot.querySelector('form');
     const button = this.shadowRoot.querySelector('rd-button');
     const name = this.shadowRoot.querySelector(
       '[name="name"]',

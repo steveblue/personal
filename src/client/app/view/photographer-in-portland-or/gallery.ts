@@ -1,5 +1,5 @@
 import { CustomElement, Component, State, Listen } from '@readymade/core';
-import { requestPath } from '../../../../server/config';
+import { requestPath } from '../../../config';
 
 import style from './gallery.css?raw';
 import template from './gallery.html?raw';
@@ -64,10 +64,12 @@ class PhotoGalleryComponent extends CustomElement {
     const currentPhoto = this._photos.find(
       (photo) => photo.originalId === ev.detail.id,
     );
-    const url = new URL(window.location.href);
-    url.searchParams.set('photoId', currentPhoto.originalId);
-    window.history.pushState({}, '', url);
-    this.onScroll();
+    if (currentPhoto) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('photoId', currentPhoto.originalId);
+      window.history.pushState({}, '', url);
+      this.onScroll();
+    }
   }
 
   @Listen('scroll')
@@ -260,19 +262,19 @@ class PhotoGalleryComponent extends CustomElement {
           };
           figure.appendChild(img);
 
-          figure.onclick = (e) => {
-            if (this._key === 'Meta') {
-              navigator.clipboard
-                .writeText(photo.originalId)
-                .then(() => {
-                  console.log(
-                    `Photo ID ${photo.originalId} copied to clipboard`,
-                  );
-                })
-                .catch((err) => {
-                  console.error('Could not copy text: ', err);
-                });
-            }
+          figure.onclick = () => {
+            // if (this._key === 'Meta') {
+            //   navigator.clipboard
+            //     .writeText(photo.originalId)
+            //     .then(() => {
+            //       console.log(
+            //         `Photo ID ${photo.originalId} copied to clipboard`,
+            //       );
+            //     })
+            //     .catch((err) => {
+            //       console.error('Could not copy text: ', err);
+            //     });
+            // }
             this.onSelect({
               detail: { id: photo.originalId },
             });
