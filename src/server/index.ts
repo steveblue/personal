@@ -31,7 +31,7 @@ async function createServer(root = process.cwd()) {
   const hmrOptions =
     env === 'development'
       ? { connectSrc: ["'self'", `ws://localhost:${hmrPort}`] }
-      : {};
+      : { 'connect-src': ["'self'", 'https://ipinfo.io'] };
 
   const helmetConfig = {
     crossOriginEmbedderPolicy: false,
@@ -44,7 +44,6 @@ async function createServer(root = process.cwd()) {
           () => `'sha256-5+YTmTcBwCYdJ8Jetbr6kyjGp0Ry/H7ptpoun6CrSwQ='`,
         ],
         'img-src': ["'self'", 'https://media2.dev.to'],
-        'connect-src': ["'self'", 'https://ipinfo.io'],
         ...hmrOptions,
       },
     },

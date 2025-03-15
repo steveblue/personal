@@ -13,6 +13,7 @@ import { Photo } from '../../types/photo';
 class PhotoComponent extends CustomElement {
   _photo: Photo;
   _navigation: { prev: string; next: string; index: number; total: number };
+  _expanded = false;
   private boundKeyListener: (e: KeyboardEvent) => void;
 
   constructor() {
@@ -24,9 +25,9 @@ class PhotoComponent extends CustomElement {
   connectedCallback() {
     const previous = this.shadowRoot.querySelector('.previous');
     const next = this.shadowRoot.querySelector('.next');
+    const expand = this.shadowRoot.querySelector('.expand');
 
     previous.addEventListener('click', () => {
-      console.log(this._navigation.prev);
       if (this._navigation.prev) {
         this.dispatchEvent(
           new CustomEvent('update', {
@@ -49,6 +50,35 @@ class PhotoComponent extends CustomElement {
         );
       }
     });
+
+    expand.addEventListener('click', () => {
+      const meta = this.shadowRoot.querySelector('.meta') as HTMLElement;
+      const image = this.shadowRoot.querySelector('.image') as HTMLElement;
+      if (this._expanded) {
+        image.classList.remove('expanded');
+        meta.classList.remove('hidden');
+        this._expanded = false;
+        const url = new URL(window.location.href);
+        url.searchParams.delete('expanded');
+        window.history.pushState({}, '', url);
+      } else {
+        image.classList.add('expanded');
+        meta.classList.add('hidden');
+        this._expanded = true;
+        const url = new URL(window.location.href);
+        url.searchParams.set('expanded', 'true');
+        window.history.pushState({}, '', url);
+      }
+    });
+
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('expanded') === 'true') {
+      const meta = this.shadowRoot.querySelector('.meta') as HTMLElement;
+      const image = this.shadowRoot.querySelector('.image') as HTMLElement;
+      image.classList.add('expanded');
+      meta.classList.add('hidden');
+      this._expanded = true;
+    }
 
     this.resize();
   }
@@ -91,6 +121,7 @@ class PhotoComponent extends CustomElement {
     }
     this._photo = photo;
     h1.innerHTML = photo.title?.length ? photo.title : 'Untitled';
+
     const formatDate = (dateString: string) => {
       const date = new Date(dateString);
       const month = (date.getMonth() + 1).toString().padStart(2, '0');
@@ -223,6 +254,11 @@ const render = (result: {
       <div class="photo-container">
         <div class="photo-frame">
           <img class="photo-image" src="${result.photo.images.webp.path}" alt="${escapeHtml(result.photo.description)}" data-id="${filenameWithoutExtension}"/>
+          <div class="expand">
+            <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8.5V4M4 4H8.5M4 4L9.5 9.5M20 8.5V4M20 4H15.5M20 4L14.5 9.5M4 15.5V20M4 20H8.5M4 20L9.5 14.5M20 15.5V20M20 20H15.5M20 20L14.5 14.5"/>
+            </svg>
+          </div>
         </div>
       </div>
       <div class="icon next" tabindex="0">

@@ -21,7 +21,6 @@ class PhotoGalleryComponent extends CustomElement {
   connectedCallback() {
     this.getModel();
     window.addEventListener('keydown', this.keyListener.bind(this));
-
     const contactButton = this.shadowRoot.querySelector(
       '.contact-button',
     ) as HTMLElement;
@@ -29,6 +28,7 @@ class PhotoGalleryComponent extends CustomElement {
       this.openContactModal();
     });
   }
+
   @State()
   getState() {
     return {
@@ -55,12 +55,10 @@ class PhotoGalleryComponent extends CustomElement {
       (photo) => photo.originalId === ev.detail.id,
     );
     this.shadowRoot.querySelector('.selected')?.classList.remove('selected');
-
     const selectedPhoto = this.shadowRoot.querySelector(
       `[photo-index="${this._index}"]`,
     );
     selectedPhoto?.classList.add('selected');
-
     const currentPhoto = this._photos.find(
       (photo) => photo.originalId === ev.detail.id,
     );
@@ -76,7 +74,9 @@ class PhotoGalleryComponent extends CustomElement {
   onScroll() {
     const selectedPhoto = this.shadowRoot.querySelector('.selected');
     if (selectedPhoto) {
-      selectedPhoto.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        selectedPhoto.scrollIntoView({ behavior: 'smooth' });
+      });
     }
   }
 
@@ -153,13 +153,21 @@ class PhotoGalleryComponent extends CustomElement {
                 (photo) => photo.originalId === photoId,
               );
               if (index !== -1) {
+                this._photos.forEach((photo) => {
+                  const img = this.shadowRoot.querySelector(
+                    `[data-src="${photo.images.thumbnail.path}"]`,
+                  ) as HTMLImageElement;
+                  if (img) {
+                    img.setAttribute('src', img.getAttribute('data-src'));
+                  }
+                });
                 setTimeout(() => {
                   this.dispatchEvent(
                     new CustomEvent('select', {
                       detail: { id: this._photos[index].originalId },
                     }),
                   );
-                });
+                }, 1000);
               }
             }
           }
@@ -250,16 +258,16 @@ class PhotoGalleryComponent extends CustomElement {
           img.setAttribute('data-src', photo.images.thumbnail.path);
           img.setAttribute('alt', photo.description);
           img.setAttribute('lazy-index', String(i));
-          img.setAttribute(
-            'photo-index',
-            photos.findIndex((p) => p === photo),
-          );
           img.style.display = 'none';
           img.setAttribute('width', photo.images.thumbnail.width);
           img.setAttribute('height', photo.images.thumbnail.height);
           img.onload = () => {
             img.style.display = 'block';
           };
+          figure.setAttribute(
+            'photo-index',
+            photos.findIndex((p) => p === photo),
+          );
           figure.appendChild(img);
 
           figure.onclick = () => {
@@ -278,6 +286,7 @@ class PhotoGalleryComponent extends CustomElement {
             this.onSelect({
               detail: { id: photo.originalId },
             });
+
             const modal = document.querySelector('rd-modal');
             if (modal) {
               modal.remove();

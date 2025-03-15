@@ -24,3 +24,4 @@ Thumbs.db
 
 photo-init.ts
 src/client/public/media/photo/portfolio/
+src/client/sitemap.xml
