@@ -14,10 +14,12 @@
 
 a:link,
 a:visited {
-  display: block;
-  margin-top: 48px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 1);
+  background: rgba(0, 0, 0, 1);
+  padding: 4px;
   text-decoration: none;
+  line-height: 2em;
+  cursor: pointer;
 }
 
 a:after {
@@ -128,7 +130,7 @@ section.image .icon.next {
   background: rgba(0, 0, 0, 0.5);
   color: rgba(255, 255, 255, 0.75);
   font-weight: 600;
-  user-select: none;
+  /* user-select: none;
   cursor: pointer;
   &:focus-visible,
   &:focus,
@@ -137,7 +139,7 @@ section.image .icon.next {
     background: rgba(255, 255, 255, 1);
     color: rgba(0, 0, 0, 1);
     outline: none;
-  }
+  } */
 }
 
 .copyright {
@@ -146,6 +148,10 @@ section.image .icon.next {
 
 .meta {
   padding-bottom: 72px;
+}
+
+.cta {
+  margin-top: 24px;
 }
 
 @media (max-width: 768px) {
@@ -167,6 +173,7 @@ section.image .icon.next {
       flex-direction: column;
       & .photo-container {
         min-width: 100%;
+        margin-top: 20px;
       }
     }
   }

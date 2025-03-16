@@ -4,6 +4,7 @@ import style from './photo.css?raw';
 import template from './photo.html?raw';
 
 import { Photo } from '../../types/photo';
+import { ModalComponent } from '../modal';
 
 @Component({
   selector: 'rd-photo',
@@ -147,6 +148,17 @@ class PhotoComponent extends CustomElement {
     <p class="created-at">${photo.exif?.takenAt ? 'Created on ' + formatDate(photo.exif.takenAt) : 'Created on ' + formatDate(photo.createdAt)}</p>
     <p class="copyright">${photo.exif?.copyright ? '&copy; ' + photo.exif?.copyright : `&copy; Stephen Belovarich`}</p>
     ${galleryPage ? `<a class="view-button" tabindex="0" target="_blank" rel="noreferrer" href="/photography?photoId=${photo.originalId}">View Page</a>` : ''}
+    <div class="cta">
+      <p>
+      Like this photograph and need a Photographer in the Pacific Northwest?
+      </p>
+      <p>
+       Stephen is available for portraits, special events, marketing campaigns, live performances, contributing to publications and more.
+      </p>
+      <p>
+      <a href="#" class="contact-button">Inquire about availability and rates</a>
+      </p>
+    </div>
     `;
     if (img) {
       const filenameWithoutExtension = photo.filename
@@ -159,6 +171,13 @@ class PhotoComponent extends CustomElement {
     document.body.style.overflowY = 'hidden';
 
     this.onSelect();
+  }
+
+  openContactModal() {
+    const modalElement = document.createElement('rd-modal');
+    const contactElement = document.createElement('rd-contact');
+    (modalElement as ModalComponent).appendChild(contactElement);
+    document.body.appendChild(modalElement);
   }
 
   keyListener(e) {
@@ -193,6 +212,16 @@ class PhotoComponent extends CustomElement {
         },
       }),
     );
+
+    const contactButton = this.shadowRoot.querySelector(
+      '.contact-button',
+    ) as HTMLElement;
+
+    setTimeout(() => {
+      contactButton.addEventListener('click', () => {
+        this.openContactModal();
+      });
+    });
   }
 }
 
@@ -301,6 +330,17 @@ const render = (result: {
         </div>
         <p class="created-at">${result.photo.exif?.takenAt ? 'Created on ' + formatDate(result.photo.exif.takenAt) : 'Created on ' + formatDate(result.photo.createdAt)}</p>
         <p class="copyright">${result.photo.exif?.copyright ? '&copy; ' + result.photo.exif?.copyright : `&copy; Stephen Belovarich`}</p>
+        <div class="cta">
+          <p>
+            Like this photograph and need a Photographer in the Pacific Northwest? 
+          </p>
+          <p>
+            Stephen is available for portraits, special events, marketing campaigns, live performances, contributing to publications and more.
+          </p>
+          <p>
+          <a href="#" class="contact-button">Inquire about availability and rates</a>
+          </p>
+        </div>
     </section>
   </div>
   </template>
