@@ -59,7 +59,7 @@ section.image {
   justify-content: center;
   flex-direction: column;
   & .expand {
-    align-self: flex-end;
+    align-self: center;
     color: var(--ready-color-border);
     margin-top: 4px;
     cursor: pointer;
@@ -177,10 +177,17 @@ section.image .icon.next {
       }
     }
   }
+
   .photo .meta {
     &.hidden {
       display: none;
       width: 0;
+    }
+  }
+
+  .photo-frame {
+    & .expand {
+      align-self: flex-end;
     }
   }
 }
