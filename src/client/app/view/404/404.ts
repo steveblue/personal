@@ -6,7 +6,7 @@ import template from './404.html?raw';
 @Component({
   selector: 'not-found-view',
   style: style,
-  template: template
+  template: template,
 })
 class FileNotFoundComponent extends CustomElement {
   constructor() {
@@ -15,7 +15,7 @@ class FileNotFoundComponent extends CustomElement {
   @State()
   getState() {
     return {
-      scale: 1.0
+      scale: 1.0,
     };
   }
 }

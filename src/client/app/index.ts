@@ -17,7 +17,7 @@ import { HomeComponent } from './view/home';
 import { BlogComponent } from './view/blog';
 import { ResumeComponent } from './view/resume';
 import { CVComponent } from './view/cv';
-import { FileNotFoundComponent } from './view/not-found';
+import { FileNotFoundComponent } from './view/404';
 import { PhotoGalleryComponent } from './view/photographer-in-portland-or';
 import { PhotoDetailsComponent } from './view/photography';
 

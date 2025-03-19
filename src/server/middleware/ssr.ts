@@ -160,6 +160,10 @@ const ssrMiddleware = (options?: { vite?: ViteDevServer }) => {
       // if you need to replace entire templates,
       // that should be handled with cheerio
       if (env === 'production') {
+        if (!view.routing) {
+          res.redirect('/404');
+          return;
+        }
         const routeConfig = view.routing.find(
           (route) => route.component === view.SELECTOR,
         );
@@ -168,30 +172,34 @@ const ssrMiddleware = (options?: { vite?: ViteDevServer }) => {
           let photoId, photoResult;
           if (req.baseUrl === '/photography') {
             photoId = req.query.photoId;
+            if (photoId) {
+              photoResult = await photoController.getStaticPhoto(photoId);
+            }
+            if (!photoResult || !photoResult.photo) {
+              res.redirect('/404');
+            } else if (photoResult && photoResult.photo) {
+              title = photoResult.photo.title
+                ? `${photoResult.photo.title} : Photograph by Pacific Northwest based Photographer Stephen Belovarich`
+                : `Untitled : Photograph by Pacific Northwest based Photographer Stephen Belovarich`;
+              description = photoResult.photo.description
+                ? escapeHtml(photoResult.photo.description)
+                : '';
+              const currentYear = new Date().getFullYear();
+              schema = {
+                ...schema,
+                name: title,
+                description,
+                keywords: photoResult.photo.tags,
+                contentUrl: `https://stephenbelovarich.com${photoResult.photo.images.jpeg.path}`,
+                datePublished:
+                  photoResult.photo.exif?.takenAt ||
+                  photoResult.photo.createdAt,
+                copyrightYear: currentYear.toString(),
+                exifData: photoResult.photo.exif,
+              };
+            }
           }
-          if (photoId) {
-            photoResult = await photoController.getStaticPhoto(photoId);
-          }
-          if (photoResult) {
-            title = photoResult.photo.title
-              ? `${photoResult.photo.title} : Photograph by Pacific Northwest based Photographer Stephen Belovarich`
-              : `Untitled : Photograph by Pacific Northwest based Photographer Stephen Belovarich`;
-            description = photoResult.photo.description
-              ? escapeHtml(photoResult.photo.description)
-              : '';
-            const currentYear = new Date().getFullYear();
-            schema = {
-              ...schema,
-              name: title,
-              description,
-              keywords: photoResult.photo.tags,
-              contentUrl: `https://stephenbelovarich.com${photoResult.photo.images.jpeg.path}`,
-              datePublished:
-                photoResult.photo.exif?.takenAt || photoResult.photo.createdAt,
-              copyrightYear: currentYear.toString(),
-              exifData: photoResult.photo.exif,
-            };
-          }
+
           // TODO get title, description from photo manifest for single photos.
           if (title) {
             template = template.replace(TITLE_MARKER, title);
