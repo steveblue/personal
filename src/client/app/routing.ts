@@ -148,7 +148,9 @@ const routing = [
         postalCode: '97202',
       },
       image:
-        'https://stephenbelovarich.com/media/img/crop-avatar-square-1024.jpg',
+        'https://stephenbelovarich.com/media/photo/portfolio/jpeg/DSCF2565.jpg',
+      thumbnailUrl:
+        'https://stephenbelovarich.com/media/photo/portfolio/jpeg/DSCF2565.jpg',
       jobTitle: ['Full Stack Web Engineer', 'Digital Artist', 'Photographer'],
       name: 'Stephen Belovarich',
       alumniOf: ['Rensselaer Polytechnic Institute', 'Syracuse University'],

@@ -34,6 +34,13 @@ export interface Photo {
     jpeg: ImageVariant;
     thumbnail: ImageVariant;
   };
+  vendor: {
+    [key: string]: {
+      id: string | null;
+      url: string | null;
+    };
+  };
+  isNew: boolean;
   createdAt: string;
   storeAvilability: Array<{ store: string; price: string; url: string }>;
   tags: Array<string>;

@@ -44,7 +44,8 @@
     "pretty:check": "prettier \"src/**/*.{js,ts,html,css,scss}\" --check",
     "pretty": "prettier \"src/**/*.{js,ts,html,css,scss}\" --write",
     "lint": "eslint src/**/**/*.ts --fix",
-    "test": "echo \"No tests specified\""
+    "test": "echo \"No tests specified\"",
+    "deploy": "node deploy.js"
   },
   "dependencies": {
     "@fontsource/lato": "^4.5.8",

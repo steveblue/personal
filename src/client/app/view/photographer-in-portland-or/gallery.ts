@@ -128,7 +128,12 @@ class PhotoGalleryComponent extends CustomElement {
 
   getModel() {
     return new Promise((res, rej) => {
-      fetch(requestPath('api/photo'))
+      const cacheBuster = `cb=${Date.now()}`;
+      const url =
+        requestPath('api/photo') +
+        (requestPath('api/photo').includes('?') ? '&' : '?') +
+        cacheBuster;
+      fetch(url)
         .then((data) => data.json())
         .then((json) => {
           if (json.photos.length) {

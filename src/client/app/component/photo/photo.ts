@@ -115,10 +115,10 @@ class PhotoComponent extends CustomElement {
     const img = this.shadowRoot.querySelector('.photo-image');
     const meta = this.shadowRoot.querySelector('.meta');
 
-    const url = new URL(window.location.href);
-    let galleryPage = false;
-    if (url.pathname.includes('photographer-in-portland-or')) {
-      galleryPage = true;
+    // const url = new URL(window.location.href);
+    let framerPage = null;
+    if (photo.vendor.framer.url) {
+      framerPage = photo.vendor.framer.url;
     }
     this._photo = photo;
     h1.innerHTML = photo.title?.length ? photo.title : 'Untitled';
@@ -147,8 +147,8 @@ class PhotoComponent extends CustomElement {
     </div>
     <p class="created-at">${photo.exif?.takenAt ? 'Created on ' + formatDate(photo.exif.takenAt) : 'Created on ' + formatDate(photo.createdAt)}</p>
     <p class="copyright">${photo.exif?.copyright ? '&copy; ' + photo.exif?.copyright : `&copy; Stephen Belovarich`}</p>
-    ${galleryPage ? `<a class="view-button" tabindex="0" target="_blank" rel="noreferrer" href="/photography?photoId=${photo.originalId}">View Page</a>` : ''}
-    <div class="cta">
+    ${framerPage ? `<a class="view-button" tabindex="0" target="_blank" rel="noreferrer" href="${framerPage}">Purchase fine art print on framer.art</a>` : ''}
+    <!--<div class="cta">
       <p>
       Like this photograph and need a Photographer in the Pacific Northwest?
       </p>
@@ -157,7 +157,7 @@ class PhotoComponent extends CustomElement {
       </p>
       <p>
       <a href="#" class="contact-button">Inquire about availability and rates</a>
-      </p>
+      </p>-->
     </div>
     `;
     if (img) {

@@ -33,9 +33,10 @@ interface View {
 
 const SSR_OUTLET_MARKER = '<!--ssr-outlet-->';
 const GLOBAL_STYLE_MARKER = '<!--style-outlet-->';
-const TITLE_MARKER = '<!--title-outlet-->';
-const DESCRIPTION_MARKER = '<!--description-outlet-->';
-const SCHEMA_MARKER = '<!--schema-outlet-->';
+const TITLE_EXPRESSION = /<!--title-outlet-->/g;
+const DESCRIPTION_EXPRESSION = /<!--description-outlet-->/g;
+const SCHEMA_EXPRESSION = /<!--schema-outlet-->/g;
+const IMAGE_EXPRESSION = /<!--image-outlet-->/g;
 
 const photoController = new PhotoController();
 
@@ -169,7 +170,7 @@ const ssrMiddleware = (options?: { vite?: ViteDevServer }) => {
         );
         if (routeConfig) {
           let { title, description, schema } = routeConfig;
-          let photoId, photoResult;
+          let photoId, photoResult, contentUrl;
           if (req.baseUrl === '/photography') {
             photoId = req.query.photoId;
             if (photoId) {
@@ -184,13 +185,14 @@ const ssrMiddleware = (options?: { vite?: ViteDevServer }) => {
               description = photoResult.photo.description
                 ? escapeHtml(photoResult.photo.description)
                 : '';
+              contentUrl = `https://stephenbelovarich.com${photoResult.photo.images.jpeg.path}`;
               const currentYear = new Date().getFullYear();
               schema = {
                 ...schema,
                 name: title,
                 description,
                 keywords: photoResult.photo.tags,
-                contentUrl: `https://stephenbelovarich.com${photoResult.photo.images.jpeg.path}`,
+                contentUrl,
                 datePublished:
                   photoResult.photo.exif?.takenAt ||
                   photoResult.photo.createdAt,
@@ -202,13 +204,26 @@ const ssrMiddleware = (options?: { vite?: ViteDevServer }) => {
 
           // TODO get title, description from photo manifest for single photos.
           if (title) {
-            template = template.replace(TITLE_MARKER, title);
+            template = template.replace(TITLE_EXPRESSION, title);
           }
           if (description) {
-            template = template.replace(DESCRIPTION_MARKER, description);
+            template = template.replace(DESCRIPTION_EXPRESSION, description);
           }
           if (schema) {
-            template = template.replace(SCHEMA_MARKER, JSON.stringify(schema));
+            template = template.replace(
+              SCHEMA_EXPRESSION,
+              JSON.stringify(schema),
+            );
+          }
+          if (photoResult && contentUrl) {
+            template = template.replace(IMAGE_EXPRESSION, contentUrl);
+          } else {
+            template = template.replace(
+              IMAGE_EXPRESSION,
+              typeof schema.thumbnailUrl === 'string'
+                ? schema.thumbnailUrl
+                : '',
+            ); // use thumbnailUrl as fallback
           }
         }
       }

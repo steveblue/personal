@@ -14,12 +14,12 @@
 
 a:link,
 a:visited {
-  color: rgba(255, 255, 255, 1);
-  background: rgba(0, 0, 0, 1);
+  background: rgba(255, 255, 255, 1);
+  color: rgba(0, 0, 0, 1);
   padding: 4px;
   text-decoration: none;
-  line-height: 2em;
   cursor: pointer;
+  font-weight: 600;
 }
 
 a:after {
@@ -93,6 +93,13 @@ section.image .icon.previous {
 
 section.image .icon.next {
   right: 12px;
+}
+
+.view-button {
+  position: relative;
+  transform: translateY(24px);
+  display: inline-block;
+  line-height: 1em;
 }
 
 .exif {
